@@ -4,17 +4,108 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Census Datawheel HUD</title>
+  <script>
+    (function () {
+      try {
+        var k = "censusDatawheel.theme";
+        var t = localStorage.getItem(k);
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        else document.documentElement.setAttribute("data-theme", window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
   <style>
-    :root {
-      --bg-1: #060b1a;
-      --bg-2: #0a1024;
-      --glass: rgba(120, 210, 255, 0.08);
-      --glass-border: rgba(120, 210, 255, 0.28);
-      --neon: #3dd7ff;
-      --neon-2: #7bf4ff;
-      --text: #dff8ff;
-      --muted: #8fb2c8;
-      --ok: #70ffbf;
+    html { color-scheme: dark; }
+    html[data-theme="light"] { color-scheme: light; }
+
+    html[data-theme="dark"], html:not([data-theme]) {
+      --bg-1: #11100e;
+      --bg-2: #1b1916;
+      --bg-radial-1: rgba(255, 150, 70, 0.09);
+      --bg-radial-2: rgba(200, 120, 60, 0.07);
+      --glass: rgba(255, 220, 180, 0.06);
+      --glass-border: rgba(232, 200, 150, 0.22);
+      --accent: #e8b565;
+      --accent-2: #f5dcb0;
+      --text: #f2ebe3;
+      --muted: #a89b8f;
+      --ok: #7fd9a8;
+      --hud-bg: linear-gradient(160deg, rgba(32, 28, 22, 0.88), rgba(22, 20, 17, 0.82));
+      --hud-glow: rgba(255, 170, 90, 0.12);
+      --hud-shadow: rgba(0, 0, 0, 0.55);
+      --topbar-line: rgba(232, 200, 150, 0.18);
+      --topbar-bg: rgba(28, 25, 21, 0.55);
+      --title-shadow: rgba(232, 180, 100, 0.35);
+      --control-border: rgba(232, 200, 150, 0.28);
+      --control-bg: rgba(18, 16, 14, 0.72);
+      --control-inset: rgba(255, 190, 120, 0.08);
+      --pill-active-fg: #1a1410;
+      --pill-shadow: rgba(255, 180, 100, 0.35);
+      --data-strip-line: rgba(232, 200, 150, 0.16);
+      --data-strip-bg: rgba(22, 20, 17, 0.5);
+      --status-accent: #d4b896;
+      --panel-inset: rgba(255, 160, 80, 0.06);
+      --section-heading: #e8cfa0;
+      --section-glow: rgba(220, 170, 100, 0.25);
+      --input-border: rgba(232, 200, 150, 0.3);
+      --input-bg: rgba(14, 12, 10, 0.78);
+      --card-line: rgba(232, 200, 150, 0.2);
+      --card-bg: rgba(22, 19, 16, 0.72);
+      --value-strong: #fff7ec;
+      --value-glow: rgba(255, 200, 120, 0.2);
+      --legend-dash: rgba(232, 200, 150, 0.28);
+      --scale-line: rgba(232, 200, 150, 0.32);
+      --scale-label: #b9a896;
+      --dot-glow: rgba(255, 190, 110, 0.55);
+      --map-tip-bg: rgba(18, 16, 14, 0.94);
+      --map-tip-line: rgba(232, 200, 150, 0.35);
+      --map-tip-text: var(--text);
+    }
+
+    html[data-theme="light"] {
+      --bg-1: #f5f2ed;
+      --bg-2: #e8e4dc;
+      --bg-radial-1: rgba(180, 140, 100, 0.12);
+      --bg-radial-2: rgba(120, 150, 130, 0.1);
+      --glass: rgba(255, 255, 255, 0.55);
+      --glass-border: rgba(60, 55, 48, 0.12);
+      --accent: #6b4a32;
+      --accent-2: #a67c52;
+      --text: #1c1a17;
+      --muted: #5e5952;
+      --ok: #2d7a52;
+      --hud-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(248, 245, 240, 0.88));
+      --hud-glow: rgba(80, 60, 40, 0.06);
+      --hud-shadow: rgba(40, 35, 30, 0.12);
+      --topbar-line: rgba(40, 35, 30, 0.1);
+      --topbar-bg: rgba(255, 255, 255, 0.5);
+      --title-shadow: rgba(100, 70, 45, 0.12);
+      --control-border: rgba(40, 35, 30, 0.14);
+      --control-bg: rgba(255, 255, 255, 0.72);
+      --control-inset: rgba(80, 60, 40, 0.04);
+      --pill-active-fg: #fffdf8;
+      --pill-shadow: rgba(90, 60, 40, 0.2);
+      --data-strip-line: rgba(40, 35, 30, 0.08);
+      --data-strip-bg: rgba(255, 255, 255, 0.45);
+      --status-accent: #6b5340;
+      --panel-inset: rgba(80, 60, 40, 0.04);
+      --section-heading: #5c4a38;
+      --section-glow: rgba(90, 70, 50, 0.08);
+      --input-border: rgba(40, 35, 30, 0.18);
+      --input-bg: rgba(255, 255, 255, 0.92);
+      --card-line: rgba(40, 35, 30, 0.1);
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --value-strong: #141210;
+      --value-glow: rgba(60, 45, 30, 0.06);
+      --legend-dash: rgba(40, 35, 30, 0.15);
+      --scale-line: rgba(40, 35, 30, 0.16);
+      --scale-label: #6a635a;
+      --dot-glow: rgba(120, 80, 50, 0.35);
+      --map-tip-bg: rgba(255, 255, 252, 0.96);
+      --map-tip-line: rgba(40, 35, 30, 0.14);
+      --map-tip-text: var(--text);
     }
 
     * { box-sizing: border-box; }
@@ -24,28 +115,34 @@
       font-family: "Segoe UI", "Pretendard", "Noto Sans KR", sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 20% 20%, rgba(0, 225, 255, 0.16), transparent 35%),
-        radial-gradient(circle at 80% 85%, rgba(0, 120, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 20% 20%, var(--bg-radial-1), transparent 35%),
+        radial-gradient(circle at 80% 85%, var(--bg-radial-2), transparent 40%),
         linear-gradient(140deg, var(--bg-1), var(--bg-2));
       display: grid;
       place-items: center;
       padding: 22px;
+      transition: background 0.35s ease, color 0.25s ease;
     }
 
     .hud {
       width: min(1220px, 100%);
       border-radius: 24px;
       border: 1px solid var(--glass-border);
-      background: linear-gradient(160deg, rgba(11, 26, 44, 0.72), rgba(8, 18, 34, 0.62));
+      background: var(--hud-bg);
       backdrop-filter: blur(16px) saturate(130%);
-      -webkit-backdrop-filter: bl
-      
-      ur(16px) saturate(130%);
+      -webkit-backdrop-filter: blur(16px) saturate(130%);
       box-shadow:
-        0 0 0 1px rgba(255,255,255,0.03) inset,
-        0 0 60px rgba(0, 185, 255, 0.2),
-        0 20px 80px rgba(0, 0, 0, 0.5);
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 0 48px var(--hud-glow),
+        0 20px 80px var(--hud-shadow);
       overflow: hidden;
+    }
+
+    html[data-theme="light"] .hud {
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+        0 0 40px var(--hud-glow),
+        0 16px 48px var(--hud-shadow);
     }
 
     .topbar {
@@ -54,16 +151,43 @@
       justify-content: space-between;
       gap: 16px;
       padding: 18px 22px;
-      border-bottom: 1px solid rgba(114, 206, 255, 0.22);
-      background: rgba(10, 24, 40, 0.48);
+      border-bottom: 1px solid var(--topbar-line);
+      background: var(--topbar-bg);
     }
 
     .title {
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--neon-2);
-      text-shadow: 0 0 14px rgba(61, 215, 255, 0.65);
+      color: var(--accent-2);
+      text-shadow: 0 0 18px var(--title-shadow);
+    }
+
+    html[data-theme="light"] .title {
+      color: var(--accent);
+      text-shadow: none;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--control-border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--control-bg);
+      box-shadow: 0 0 20px var(--control-inset) inset;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.98);
     }
 
     .toggle {
@@ -75,9 +199,9 @@
       gap: 6px;
       padding: 6px;
       border-radius: 999px;
-      border: 1px solid rgba(114, 206, 255, 0.35);
-      background: rgba(6, 18, 34, 0.68);
-      box-shadow: 0 0 28px rgba(61, 215, 255, 0.2) inset;
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+      box-shadow: 0 0 28px var(--control-inset) inset;
     }
 
     .view-toggle {
@@ -87,9 +211,9 @@
       gap: 6px;
       padding: 6px;
       border-radius: 999px;
-      border: 1px solid rgba(114, 206, 255, 0.35);
-      background: rgba(6, 18, 34, 0.68);
-      box-shadow: 0 0 22px rgba(61, 215, 255, 0.16) inset;
+      border: 1px solid var(--control-border);
+      background: var(--control-bg);
+      box-shadow: 0 0 22px var(--control-inset) inset;
     }
 
     .view-toggle button {
@@ -104,9 +228,9 @@
     }
 
     .view-toggle button.active {
-      color: #021523;
-      background: linear-gradient(120deg, var(--neon), var(--neon-2));
-      box-shadow: 0 0 16px rgba(61, 215, 255, 0.5);
+      color: var(--pill-active-fg);
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 16px var(--pill-shadow);
     }
 
     .toggle button {
@@ -124,7 +248,7 @@
     }
 
     .toggle button.active {
-      color: #031425;
+      color: var(--pill-active-fg);
       text-shadow: none;
     }
 
@@ -135,8 +259,8 @@
       width: calc((100% / var(--segments)) - 6px);
       height: calc(100% - 12px);
       border-radius: 999px;
-      background: linear-gradient(120deg, var(--neon), var(--neon-2));
-      box-shadow: 0 0 20px rgba(61, 215, 255, 0.55);
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 20px var(--pill-shadow);
       transition: transform 240ms ease;
       transform: translateX(calc(var(--pill-index) * 100%));
     }
@@ -155,8 +279,8 @@
       align-items: center;
       gap: 10px;
       padding: 12px 18px;
-      border-bottom: 1px solid rgba(114, 206, 255, 0.2);
-      background: rgba(8, 20, 34, 0.48);
+      border-bottom: 1px solid var(--data-strip-line);
+      background: var(--data-strip-bg);
       font-size: 12px;
       color: var(--muted);
     }
@@ -167,22 +291,22 @@
     }
 
     .data-loader .status {
-      color: #9be8ff;
+      color: var(--status-accent);
       letter-spacing: 0.02em;
     }
 
     .data-loader button {
-      border: 1px solid rgba(114, 206, 255, 0.35);
+      border: 1px solid var(--control-border);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 12px;
       color: var(--text);
-      background: rgba(6, 18, 34, 0.68);
+      background: var(--control-bg);
       cursor: pointer;
     }
 
     .data-loader button:hover {
-      border-color: rgba(150, 230, 255, 0.75);
+      border-color: var(--accent);
     }
 
     .panel {
@@ -191,7 +315,7 @@
       background: var(--glass);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 0 40px rgba(0, 180, 255, 0.16) inset;
+      box-shadow: 0 0 40px var(--panel-inset) inset;
     }
 
     .wheel-wrap {
@@ -236,12 +360,12 @@
       transition: opacity 120ms ease;
       padding: 8px 10px;
       border-radius: 10px;
-      background: rgba(6, 20, 36, 0.9);
-      border: 1px solid rgba(114, 206, 255, 0.42);
-      color: #dff8ff;
+      background: var(--map-tip-bg);
+      border: 1px solid var(--map-tip-line);
+      color: var(--map-tip-text);
       font-size: 12px;
       line-height: 1.35;
-      box-shadow: 0 0 14px rgba(61, 215, 255, 0.25);
+      box-shadow: 0 4px 20px var(--hud-shadow);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       white-space: nowrap;
@@ -258,15 +382,19 @@
       font-size: 12px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #8eeeff;
-      text-shadow: 0 0 10px rgba(111, 230, 255, 0.45);
+      color: var(--section-heading);
+      text-shadow: 0 0 12px var(--section-glow);
+    }
+
+    html[data-theme="light"] .section-title {
+      text-shadow: none;
     }
 
     .state-select {
       width: 100%;
       color: var(--text);
-      border: 1px solid rgba(114, 206, 255, 0.38);
-      background: rgba(3, 16, 30, 0.76);
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 15px;
@@ -280,8 +408,8 @@
     }
 
     .card {
-      border: 1px solid rgba(114, 206, 255, 0.24);
-      background: rgba(8, 24, 42, 0.66);
+      border: 1px solid var(--card-line);
+      background: var(--card-bg);
       border-radius: 14px;
       padding: 11px 12px;
       min-height: 88px;
@@ -297,9 +425,13 @@
       font-size: 25px;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #f1fcff;
-      text-shadow: 0 0 14px rgba(61, 215, 255, 0.3);
+      color: var(--value-strong);
+      text-shadow: 0 0 14px var(--value-glow);
       line-height: 1.1;
+    }
+
+    html[data-theme="light"] .value {
+      text-shadow: none;
     }
 
     .delta {
@@ -331,9 +463,14 @@
     }
 
     .badge-near {
-      color: #8fd3ea;
-      border-color: rgba(143, 211, 234, 0.4);
-      background: rgba(143, 211, 234, 0.1);
+      color: var(--muted);
+      border-color: rgba(140, 130, 118, 0.45);
+      background: rgba(120, 110, 100, 0.1);
+    }
+
+    html[data-theme="light"] .badge-near {
+      border-color: rgba(60, 55, 48, 0.2);
+      background: rgba(60, 55, 48, 0.06);
     }
 
     .us-stats {
@@ -347,7 +484,7 @@
     }
 
     .legend {
-      border-top: 1px dashed rgba(114, 206, 255, 0.35);
+      border-top: 1px dashed var(--legend-dash);
       padding-top: 10px;
       color: var(--muted);
       font-size: 12px;
@@ -361,9 +498,13 @@
     .scale-bar {
       height: 10px;
       border-radius: 999px;
-      border: 1px solid rgba(114, 206, 255, 0.35);
-      background: linear-gradient(90deg, rgba(29, 95, 130, 0.9), rgba(120, 230, 255, 0.95));
-      box-shadow: 0 0 12px rgba(61, 215, 255, 0.2) inset;
+      border: 1px solid var(--scale-line);
+      background: linear-gradient(90deg, rgba(90, 55, 35, 0.85), rgba(220, 170, 110, 0.92));
+      box-shadow: 0 0 12px var(--panel-inset) inset;
+    }
+
+    html[data-theme="light"] .scale-bar {
+      background: linear-gradient(90deg, rgba(70, 120, 100, 0.75), rgba(160, 210, 185, 0.9));
     }
 
     .scale-labels {
@@ -371,7 +512,7 @@
       justify-content: space-between;
       font-size: 11px;
       margin-top: 4px;
-      color: #9bc6db;
+      color: var(--scale-label);
     }
 
     .dot {
@@ -380,8 +521,8 @@
       height: 9px;
       border-radius: 50%;
       margin-right: 6px;
-      background: var(--neon);
-      box-shadow: 0 0 12px rgba(61, 215, 255, 0.9);
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--dot-glow);
     }
 
     @media (max-width: 1050px) {
@@ -395,25 +536,25 @@
 
     @keyframes activePulse {
       0% {
-        filter: drop-shadow(0 0 8px rgba(176, 244, 255, 0.62));
+        filter: drop-shadow(0 0 8px rgba(200, 150, 100, 0.4));
       }
       50% {
-        filter: drop-shadow(0 0 18px rgba(176, 244, 255, 0.98));
+        filter: drop-shadow(0 0 18px rgba(220, 175, 120, 0.55));
       }
       100% {
-        filter: drop-shadow(0 0 8px rgba(176, 244, 255, 0.62));
+        filter: drop-shadow(0 0 8px rgba(200, 150, 100, 0.4));
       }
     }
 
     @keyframes activePulseStrong {
       0% {
-        filter: drop-shadow(0 0 8px rgba(176, 244, 255, 0.58));
+        filter: drop-shadow(0 0 8px rgba(255, 120, 100, 0.55));
       }
       50% {
-        filter: drop-shadow(0 0 28px rgba(176, 244, 255, 1));
+        filter: drop-shadow(0 0 28px rgba(255, 100, 90, 0.95));
       }
       100% {
-        filter: drop-shadow(0 0 8px rgba(176, 244, 255, 0.58));
+        filter: drop-shadow(0 0 8px rgba(255, 120, 100, 0.55));
       }
     }
   </style>
@@ -423,6 +564,7 @@
     <header class="topbar">
       <div class="title">Census Datawheel // Cyber HUD</div>
       <div style="display:flex; gap:10px; align-items:center;">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">Theme</button>
         <div class="view-toggle" id="viewToggle">
           <button class="active" data-view="wheel">Wheel</button>
           <button data-view="map">Map</button>
@@ -483,6 +625,7 @@
   <script>
     const UPLOADED_CSV_TEXT_KEY = "censusDatawheel.uploadedCsvText";
     const UPLOADED_CSV_NAME_KEY = "censusDatawheel.uploadedCsvName";
+    const THEME_STORAGE_KEY = "censusDatawheel.theme";
 
     const DEFAULT_METRICS = [
       { key: "Total population", label: "Population", type: "int" },
@@ -559,8 +702,93 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       csvUpload: document.getElementById("csvUpload"),
       clearUploadedCsv: document.getElementById("clearUploadedCsv"),
       uploadStatus: document.getElementById("uploadStatus"),
-      csvSource: document.getElementById("csvSource")
+      csvSource: document.getElementById("csvSource"),
+      themeToggle: document.getElementById("themeToggle")
     };
+
+    function isLightTheme() {
+      return document.documentElement.getAttribute("data-theme") === "light";
+    }
+
+    function getChartTheme() {
+      if (isLightTheme()) {
+        return {
+          totalHue: 158,
+          wheelSatBase: 36,
+          wheelSatSpread: 34,
+          wheelLightMin: 34,
+          wheelLightMax: 56,
+          bgRing: "rgba(48, 92, 78, 0.22)",
+          activeStroke: "rgba(10, 38, 32, 0.96)",
+          activeGlow: "rgba(32, 108, 88, 0.42)",
+          subtleGlow: "rgba(40, 115, 95, 0.32)",
+          labelActive: "rgba(8, 32, 28, 1)",
+          labelInactive: "rgba(14, 42, 36, 0.94)",
+          labelShadow: "none",
+          centerFill: "rgba(252, 250, 247, 0.94)",
+          centerValue: "#0f2822",
+          centerMuted: "rgba(38, 78, 68, 0.92)",
+          centerFilter: "drop-shadow(0 0 14px rgba(50, 110, 95, 0.22))",
+          modeCenterTotal: "#1a5c4e",
+          modeCenterAsian: "#9a7320",
+          footer: "rgba(28, 52, 46, 0.9)",
+          source: "rgba(48, 78, 68, 0.82)",
+          mapPanelFill: "rgba(255, 253, 250, 0.82)",
+          mapPanelStroke: "rgba(48, 92, 78, 0.22)",
+          mapTileText: "rgba(10, 36, 30, 0.96)",
+          scaleTotalLeft: "rgba(42, 88, 74, 0.88)",
+          scaleTotalRight: "rgba(130, 200, 178, 0.92)"
+        };
+      }
+      return {
+        totalHue: 32,
+        wheelSatBase: 50,
+        wheelSatSpread: 38,
+        wheelLightMin: 24,
+        wheelLightMax: 50,
+        bgRing: "rgba(255, 175, 110, 0.2)",
+        activeStroke: "rgba(255, 248, 235, 0.98)",
+        activeGlow: "rgba(255, 210, 160, 0.82)",
+        subtleGlow: "rgba(255, 185, 110, 0.5)",
+        labelActive: "rgba(255, 252, 245, 1)",
+        labelInactive: "rgba(255, 244, 228, 0.96)",
+        labelShadow: "0 0 8px rgba(255, 185, 120, 0.55)",
+        centerFill: "rgba(22, 18, 14, 0.92)",
+        centerValue: "#fff3e0",
+        centerMuted: "rgba(230, 210, 185, 0.95)",
+        centerFilter: "drop-shadow(0 0 16px rgba(255, 160, 80, 0.32))",
+        modeCenterTotal: "#f0c878",
+        modeCenterAsian: "#ffd972",
+        footer: "rgba(245, 228, 205, 0.92)",
+        source: "rgba(200, 180, 155, 0.85)",
+        mapPanelFill: "rgba(28, 24, 20, 0.52)",
+        mapPanelStroke: "rgba(232, 200, 150, 0.22)",
+        mapTileText: "rgba(255, 250, 240, 0.98)",
+        scaleTotalLeft: "rgba(95, 52, 28, 0.92)",
+        scaleTotalRight: "rgba(255, 200, 120, 0.95)"
+      };
+    }
+
+    function syncThemeToggleLabel() {
+      if (!el.themeToggle) return;
+      const dark = !isLightTheme();
+      el.themeToggle.textContent = dark ? "Light mode" : "Dark mode";
+      el.themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+
+    function setTheme(next) {
+      const t = next === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, t);
+      } catch (e) {
+        /* ignore */
+      }
+      syncThemeToggleLabel();
+      updateScaleLegend();
+      renderActiveView();
+      updateCenterTexts();
+    }
 
     const state = {
       mode: "total",
@@ -756,7 +984,8 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
     }
 
     function modeCenterColor() {
-      return /asian/i.test(getModeLabel()) ? "#ffd972" : "#6fe6ff";
+      const ct = getChartTheme();
+      return /asian/i.test(getModeLabel()) ? ct.modeCenterAsian : ct.modeCenterTotal;
     }
 
     function updateCenterTexts() {
@@ -793,12 +1022,9 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
 
     function updateScaleLegend() {
       const isAsianFamily = /asian/i.test(getModeLabel());
-      const left = isAsianFamily
-        ? "rgba(98, 74, 16, 0.95)"
-        : "rgba(29, 95, 130, 0.9)";
-      const right = isAsianFamily
-        ? "rgba(255, 215, 114, 0.96)"
-        : "rgba(120, 230, 255, 0.95)";
+      const ct = getChartTheme();
+      const left = isAsianFamily ? "rgba(98, 74, 16, 0.95)" : ct.scaleTotalLeft;
+      const right = isAsianFamily ? "rgba(255, 215, 114, 0.96)" : ct.scaleTotalRight;
       el.scaleBar.style.background = `linear-gradient(90deg, ${left}, ${right})`;
     }
 
@@ -856,6 +1082,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       const modeLabel = getModeLabel();
       const wheelMetric = getWheelMetricKey();
       const activeGroup = getActiveGroupKey();
+      const ct = getChartTheme();
       el.modeText.textContent = modeLabel;
       el.wheelTitle.textContent = `ALL STATES / Equal Width (${modeLabel})`;
 
@@ -890,7 +1117,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       bgRing.setAttribute("cy", cy);
       bgRing.setAttribute("r", ((inner + outer) / 2).toString());
       bgRing.setAttribute("fill", "none");
-      bgRing.setAttribute("stroke", "rgba(71, 203, 255, 0.22)");
+      bgRing.setAttribute("stroke", ct.bgRing);
       bgRing.setAttribute("stroke-width", (outer - inner).toString());
       wheelGroup.appendChild(bgRing);
 
@@ -901,9 +1128,9 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
         const path = document.createElementNS(ns, "path");
         path.setAttribute("d", createArcPath(cx, cy, inner, outer, arcStart, arcEnd));
         const p = (d.value - minValue) / spread;
-        const hue = /asian/i.test(modeLabel) ? 44 : 194;
-        const sat = 58 + p * 36;
-        const light = 28 + p * 30;
+        const hue = /asian/i.test(modeLabel) ? 44 : ct.totalHue;
+        const sat = ct.wheelSatBase + p * ct.wheelSatSpread;
+        const light = ct.wheelLightMin + p * (ct.wheelLightMax - ct.wheelLightMin);
         const alpha = 0.2 + p * 0.65;
         const isAlabama = d.name === "Alabama";
         path.setAttribute(
@@ -918,7 +1145,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
           isAlabama
             ? "rgba(255, 108, 108, 1)"
             : (isActive
-              ? "rgba(230, 252, 255, 1)"
+              ? ct.activeStroke
               : `hsla(${hue}, ${Math.min(100, sat + 14)}%, ${Math.min(88, light + 22)}%, 0.98)`)
         );
         path.setAttribute("stroke-width", isAlabama ? "3.2" : (isActive ? "2.8" : "1.5"));
@@ -926,8 +1153,8 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
         path.style.filter = isAlabama
           ? `drop-shadow(0 0 ${14 + p * 12}px rgba(255, 78, 78, 0.96))`
           : (isActive
-            ? `drop-shadow(0 0 ${10 + p * 12}px rgba(176, 244, 255, 0.95))`
-            : `drop-shadow(0 0 ${4 + p * 8}px rgba(80,220,255,0.8))`);
+            ? `drop-shadow(0 0 ${10 + p * 12}px ${ct.activeGlow})`
+            : `drop-shadow(0 0 ${4 + p * 8}px ${ct.subtleGlow})`);
         if (isAlabama) {
           path.style.animation = "activePulseStrong 1100ms ease-in-out infinite";
         } else if (isActive) {
@@ -959,13 +1186,13 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
           "fill",
           isAlabama
             ? "rgba(255, 236, 236, 1)"
-            : (isActive ? "rgba(245, 255, 255, 1)" : "rgba(214, 252, 255, 0.98)")
+            : (isActive ? ct.labelActive : ct.labelInactive)
         );
         text.setAttribute("font-size", "10");
         text.setAttribute("font-family", "Consolas, 'Courier New', monospace");
         text.setAttribute("font-weight", "700");
         text.style.pointerEvents = "none";
-        text.style.textShadow = "0 0 8px rgba(129, 240, 255, 0.8)";
+        text.style.textShadow = ct.labelShadow;
         text.setAttribute("text-anchor", "middle");
         text.setAttribute("dominant-baseline", "middle");
         text.textContent = getStateAbbreviation(d.name);
@@ -978,10 +1205,10 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       center.setAttribute("cx", cx);
       center.setAttribute("cy", cy);
       center.setAttribute("r", "96");
-      center.setAttribute("fill", "rgba(9, 28, 50, 0.86)");
+      center.setAttribute("fill", ct.centerFill);
       center.setAttribute("stroke", modeCenterColor());
       center.setAttribute("stroke-width", "1.5");
-      center.style.filter = "drop-shadow(0 0 18px rgba(61,215,255,0.5))";
+      center.style.filter = ct.centerFilter;
       svg.appendChild(center);
 
       const centerT = document.createElementNS(ns, "text");
@@ -997,7 +1224,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       const centerV = document.createElementNS(ns, "text");
       centerV.setAttribute("x", cx);
       centerV.setAttribute("y", cy + 6);
-      centerV.setAttribute("fill", "#e8fbff");
+      centerV.setAttribute("fill", ct.centerValue);
       centerV.setAttribute("font-size", "22");
       centerV.setAttribute("font-weight", "700");
       centerV.setAttribute("font-family", "Consolas, 'Courier New', monospace");
@@ -1011,7 +1238,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       const centerSub = document.createElementNS(ns, "text");
       centerSub.setAttribute("x", cx);
       centerSub.setAttribute("y", cy + 30);
-      centerSub.setAttribute("fill", "rgba(181, 224, 243, 0.95)");
+      centerSub.setAttribute("fill", ct.centerMuted);
       centerSub.setAttribute("font-size", "13");
       centerSub.setAttribute("font-weight", "700");
       centerSub.setAttribute("text-anchor", "middle");
@@ -1022,7 +1249,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       const centerMeta = document.createElementNS(ns, "text");
       centerMeta.setAttribute("x", cx);
       centerMeta.setAttribute("y", cy + 48);
-      centerMeta.setAttribute("fill", "rgba(181, 224, 243, 0.92)");
+      centerMeta.setAttribute("fill", ct.centerMuted);
       centerMeta.setAttribute("font-size", "11");
       centerMeta.setAttribute("text-anchor", "middle");
       centerMeta.setAttribute("id", "centerMeta");
@@ -1034,7 +1261,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       footer.setAttribute("x", cx);
       footer.setAttribute("y", 538);
       footer.setAttribute("text-anchor", "middle");
-      footer.setAttribute("fill", "rgba(214, 252, 255, 0.9)");
+      footer.setAttribute("fill", ct.footer);
       footer.setAttribute("font-size", "11");
       footer.setAttribute("letter-spacing", "0.18em");
       footer.setAttribute("font-weight", "700");
@@ -1045,7 +1272,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       source.setAttribute("x", cx);
       source.setAttribute("y", 553);
       source.setAttribute("text-anchor", "middle");
-      source.setAttribute("fill", "rgba(155, 198, 219, 0.88)");
+      source.setAttribute("fill", ct.source);
       source.setAttribute("font-size", "9");
       source.setAttribute("letter-spacing", "0.04em");
       source.textContent = "Source: U.S. Census Bureau, 2024 ACS 1-year estimates";
@@ -1055,6 +1282,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
     function renderMap() {
       const svg = el.mapSvg;
       const ns = "http://www.w3.org/2000/svg";
+      const ct = getChartTheme();
       svg.innerHTML = "";
       const wheelMetric = getWheelMetricKey();
       const activeGroup = getActiveGroupKey();
@@ -1078,8 +1306,8 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
             panel.setAttribute("width", "536");
             panel.setAttribute("height", "440");
             panel.setAttribute("rx", "16");
-            panel.setAttribute("fill", "rgba(7, 22, 38, 0.45)");
-            panel.setAttribute("stroke", "rgba(114,206,255,0.22)");
+            panel.setAttribute("fill", ct.mapPanelFill);
+            panel.setAttribute("stroke", ct.mapPanelStroke);
             svg.appendChild(panel);
 
             geo.forEach((feature) => {
@@ -1091,19 +1319,19 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
               const p = (value - minValue) / spread;
               const isActive = name === state.selectedState;
               const isAlabama = name === "Alabama";
-              const hue = /asian/i.test(getModeLabel()) ? 44 : 194;
-              const sat = 56 + p * 34;
-              const light = 26 + p * 34;
+              const hue = /asian/i.test(getModeLabel()) ? 44 : ct.totalHue;
+              const sat = ct.wheelSatBase + p * ct.wheelSatSpread * 0.94;
+              const light = ct.wheelLightMin + p * (ct.wheelLightMax - ct.wheelLightMin);
 
               const d = document.createElementNS(ns, "path");
               d.setAttribute("d", pathGen(feature) || "");
               d.setAttribute("fill", isAlabama ? "hsla(2, 96%, 42%, 0.82)" : `hsla(${hue}, ${sat}%, ${light}%, 0.86)`);
-              d.setAttribute("stroke", isAlabama ? "rgba(255,108,108,1)" : (isActive ? "rgba(230,252,255,1)" : "rgba(140,220,255,0.65)"));
+              d.setAttribute("stroke", isAlabama ? "rgba(255,108,108,1)" : (isActive ? ct.activeStroke : `hsla(${hue}, ${Math.min(100, sat + 12)}%, ${Math.min(86, light + 20)}%, 0.72)`));
               d.setAttribute("stroke-width", isAlabama ? "1.8" : (isActive ? "1.6" : "0.8"));
               d.style.cursor = "pointer";
               d.style.filter = isAlabama
                 ? "drop-shadow(0 0 10px rgba(255,78,78,0.95))"
-                : (isActive ? "drop-shadow(0 0 9px rgba(176,244,255,0.95))" : "drop-shadow(0 0 3px rgba(80,220,255,0.45))");
+                : (isActive ? `drop-shadow(0 0 9px ${ct.activeGlow})` : `drop-shadow(0 0 3px ${ct.subtleGlow})`);
               if (isActive) {
                 const c = pathGen.centroid(feature);
                 if (Array.isArray(c) && Number.isFinite(c[0]) && Number.isFinite(c[1])) {
@@ -1130,7 +1358,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
             footer.setAttribute("x", 280);
             footer.setAttribute("y", 538);
             footer.setAttribute("text-anchor", "middle");
-            footer.setAttribute("fill", "rgba(214, 252, 255, 0.9)");
+            footer.setAttribute("fill", ct.footer);
             footer.setAttribute("font-size", "11");
             footer.setAttribute("letter-spacing", "0.18em");
             footer.setAttribute("font-weight", "700");
@@ -1141,7 +1369,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
             source.setAttribute("x", 280);
             source.setAttribute("y", 553);
             source.setAttribute("text-anchor", "middle");
-            source.setAttribute("fill", "rgba(155, 198, 219, 0.88)");
+            source.setAttribute("fill", ct.source);
             source.setAttribute("font-size", "9");
             source.setAttribute("letter-spacing", "0.04em");
             source.textContent = "Source: U.S. Census Bureau, 2024 ACS 1-year estimates";
@@ -1166,8 +1394,8 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       panel.setAttribute("width", "536");
       panel.setAttribute("height", "440");
       panel.setAttribute("rx", "16");
-      panel.setAttribute("fill", "rgba(7, 22, 38, 0.45)");
-      panel.setAttribute("stroke", "rgba(114,206,255,0.22)");
+      panel.setAttribute("fill", ct.mapPanelFill);
+      panel.setAttribute("stroke", ct.mapPanelStroke);
       svg.appendChild(panel);
 
       states.forEach((name) => {
@@ -1180,9 +1408,9 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
         const p = (value - minValue) / spread;
         const isActive = name === state.selectedState;
         const isAlabama = name === "Alabama";
-        const hue = /asian/i.test(getModeLabel()) ? 44 : 194;
-        const sat = 56 + p * 34;
-        const light = 26 + p * 34;
+        const hue = /asian/i.test(getModeLabel()) ? 44 : ct.totalHue;
+        const sat = ct.wheelSatBase + p * ct.wheelSatSpread * 0.94;
+        const light = ct.wheelLightMin + p * (ct.wheelLightMax - ct.wheelLightMin);
 
         const r = document.createElementNS(ns, "rect");
         r.setAttribute("x", x.toString());
@@ -1191,12 +1419,12 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
         r.setAttribute("height", tileH.toString());
         r.setAttribute("rx", "6");
         r.setAttribute("fill", isAlabama ? "hsla(2, 96%, 42%, 0.8)" : `hsla(${hue}, ${sat}%, ${light}%, 0.82)`);
-        r.setAttribute("stroke", isAlabama ? "rgba(255,108,108,1)" : (isActive ? "rgba(230,252,255,1)" : "rgba(140,220,255,0.7)"));
+        r.setAttribute("stroke", isAlabama ? "rgba(255,108,108,1)" : (isActive ? ct.activeStroke : `hsla(${hue}, ${Math.min(100, sat + 12)}%, ${Math.min(86, light + 20)}%, 0.72)`));
         r.setAttribute("stroke-width", isAlabama ? "2.8" : (isActive ? "2.4" : "1"));
         r.style.cursor = "pointer";
         r.style.filter = isAlabama
           ? "drop-shadow(0 0 12px rgba(255,78,78,0.95))"
-          : (isActive ? "drop-shadow(0 0 10px rgba(176,244,255,0.95))" : "drop-shadow(0 0 4px rgba(80,220,255,0.5))");
+          : (isActive ? `drop-shadow(0 0 10px ${ct.activeGlow})` : `drop-shadow(0 0 4px ${ct.subtleGlow})`);
         if (isActive) {
           r.setAttribute("transform", `translate(${tileW * -0.017}, ${tileH * -0.017}) scale(1.035)`);
         }
@@ -1224,7 +1452,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
         t.setAttribute("font-size", "11");
         t.setAttribute("font-family", "Consolas, 'Courier New', monospace");
         t.setAttribute("font-weight", "700");
-        t.setAttribute("fill", "rgba(235,252,255,0.98)");
+        t.setAttribute("fill", ct.mapTileText);
         t.style.pointerEvents = "none";
         t.textContent = abbr;
         svg.appendChild(t);
@@ -1234,7 +1462,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       footer.setAttribute("x", 280);
       footer.setAttribute("y", 538);
       footer.setAttribute("text-anchor", "middle");
-      footer.setAttribute("fill", "rgba(214, 252, 255, 0.9)");
+      footer.setAttribute("fill", ct.footer);
       footer.setAttribute("font-size", "11");
       footer.setAttribute("letter-spacing", "0.18em");
       footer.setAttribute("font-weight", "700");
@@ -1245,7 +1473,7 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
       source.setAttribute("x", 280);
       source.setAttribute("y", 553);
       source.setAttribute("text-anchor", "middle");
-      source.setAttribute("fill", "rgba(155, 198, 219, 0.88)");
+      source.setAttribute("fill", ct.source);
       source.setAttribute("font-size", "9");
       source.setAttribute("letter-spacing", "0.04em");
       source.textContent = "Source: U.S. Census Bureau, 2024 ACS 1-year estimates";
@@ -1503,9 +1731,16 @@ No health insurance coverage,8%,5%,8%,8%,11%,10%,5%,9%,6%,3%,8%,7%,6%,5%,7%,5%,1
         const text = await loadCsvText();
         applyCsvText(text, state.csvSourceLabel);
       });
+
+      if (el.themeToggle) {
+        el.themeToggle.addEventListener("click", () => {
+          setTheme(isLightTheme() ? "dark" : "light");
+        });
+      }
     }
 
     async function init() {
+      syncThemeToggleLabel();
       const text = await loadCsvText();
       try {
         if (window.d3 && window.topojson) {
